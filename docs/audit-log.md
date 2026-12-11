@@ -146,3 +146,4 @@ Este arquivo registra decisões, correções e inconsistências relevantes ao lo
 - Decisão: versionar `frontend/package-lock.json` completo (`lockfileVersion` 3, com `resolved` e `integrity`) para que `npm ci` instale o mesmo conjunto.
 - Decisão: o job `frontend-build` passa a usar `npm ci` no lugar de `npm install`.
 - Observação: a imagem Docker do frontend continua com `npm install`, que agora respeita o lockfile. Artefatos `node_modules/` e `*.tsbuildinfo` ficam fora do Git.
+- Decisão: os testes de `init` usam `tests/filesystem.py` em vez de `CliRunner.isolated_filesystem`. O Typer 0.29, ainda dentro de `typer>=0.12,<1.0`, não expõe mais esse método, e o job `test` do CI falhava por isso.

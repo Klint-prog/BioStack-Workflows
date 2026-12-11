@@ -4,6 +4,7 @@ from typer.testing import CliRunner
 
 from biostack.core.config import load_project_config
 from biostack.main import app
+from tests.filesystem import isolated_filesystem
 
 runner = CliRunner()
 
@@ -19,7 +20,7 @@ EXPECTED_DIRECTORIES = [
 
 
 def test_init_creates_project_structure_and_valid_config() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         result = runner.invoke(app, ["init", "demo", "--template", "rnaseq-basic"])
 
         assert result.exit_code == 0
@@ -38,7 +39,7 @@ def test_init_creates_project_structure_and_valid_config() -> None:
 
 
 def test_init_refuses_to_overwrite_existing_project_without_force() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         first = runner.invoke(app, ["init", "demo", "--template", "rnaseq-basic"])
         second = runner.invoke(app, ["init", "demo", "--template", "rnaseq-basic"])
 
@@ -48,7 +49,7 @@ def test_init_refuses_to_overwrite_existing_project_without_force() -> None:
 
 
 def test_init_force_recreates_existing_project() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         runner.invoke(app, ["init", "demo", "--template", "rnaseq-basic"])
         marker = Path("demo/results/old-result.txt")
         marker.write_text("stale", encoding="utf-8")
@@ -61,7 +62,7 @@ def test_init_force_recreates_existing_project() -> None:
 
 
 def test_init_rejects_unsupported_template() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         result = runner.invoke(app, ["init", "demo", "--template", "unknown"])
 
         assert result.exit_code == 1
