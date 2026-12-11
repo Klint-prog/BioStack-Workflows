@@ -139,3 +139,10 @@ Este arquivo registra decisões, correções e inconsistências relevantes ao lo
 - Decisão: listar relatórios e abrir JSON pela API; quando `html_path` existir, exibir o caminho como metadado sem inventar endpoint estático.
 - Decisão: manter Explain no provider `mock` por padrão e exibir aviso obrigatório contra diagnóstico ou interpretação clínica.
 - Observação: o ambiente de execução da IA não conseguiu clonar o repositório por falha de DNS externo; as alterações e PR foram feitas via conector GitHub. Testes locais Docker/frontend devem ser validados pelo humano ou CI.
+
+## fix — dependências reproduzíveis do frontend
+
+- Decisão: substituir `"latest"` por faixas caret das versões que compilam com sucesso: React e React DOM `^19.3.1`, Vite `^8.4.2`, TypeScript `^7.0.2`, `@vitejs/plugin-react` `^6.3.1`, `@types/react` `^19.3.3` e `@types/react-dom` `^19.3.0`.
+- Decisão: versionar `frontend/package-lock.json` completo (`lockfileVersion` 3, com `resolved` e `integrity`) para que `npm ci` instale o mesmo conjunto.
+- Decisão: o job `frontend-build` passa a usar `npm ci` no lugar de `npm install`.
+- Observação: a imagem Docker do frontend continua com `npm install`, que agora respeita o lockfile. Artefatos `node_modules/` e `*.tsbuildinfo` ficam fora do Git.
