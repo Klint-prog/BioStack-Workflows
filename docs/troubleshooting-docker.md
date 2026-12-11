@@ -27,7 +27,7 @@ docker compose build --no-cache backend worker
 
 ## Build falha no frontend
 
-A imagem usa `npm install` para tolerar o lockfile atual do projeto. Se desejar migrar para `npm ci`, atualize antes `frontend/package-lock.json` em sincronia com `package.json`.
+A imagem usa `npm install`, que segue o `frontend/package-lock.json` já fixado. O CI instala com `npm ci`. Se `package.json` e o lockfile divergirem, regenere o lockfile com `npm install` antes de abrir o PR.
 
 ```bash
 cd frontend

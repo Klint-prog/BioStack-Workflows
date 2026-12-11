@@ -4,6 +4,7 @@ from typer.testing import CliRunner
 
 from biostack.core.config import SUPPORTED_TEMPLATES, load_project_config
 from biostack.main import app
+from tests.filesystem import isolated_filesystem
 
 runner = CliRunner()
 
@@ -24,7 +25,7 @@ def test_supported_templates_are_declared() -> None:
 
 
 def test_init_creates_valid_project_for_each_supported_template() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         for template in sorted(EXPECTED_TEMPLATES):
             project_name = template.replace("-basic", "")
             result = runner.invoke(app, ["init", project_name, "--template", template])
@@ -46,7 +47,7 @@ def test_init_creates_valid_project_for_each_supported_template() -> None:
 
 
 def test_variant_calling_template_is_explicitly_supported_by_cli() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         result = runner.invoke(app, ["init", "demo-vc", "--template", "variant-calling-basic"])
 
         assert result.exit_code == 0

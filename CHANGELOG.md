@@ -17,6 +17,8 @@ O formato segue uma organização simples por versão, com foco em rastreabilida
 
 ### Alterado
 
+- Dependências do frontend deixam de usar `latest`. Cada pacote fica em uma faixa caret da versão que compila hoje, com `package-lock.json` completo. O job de CI do frontend instala com `npm ci`.
+- Testes de `init` deixam de usar `CliRunner.isolated_filesystem`, removido no Typer atual, e passam a usar um diretório temporário próprio.
 - Textos da interface foram atualizados para `Docker Platform Edition v0.2.0`, removendo rótulos antigos de fase.
 - README, Docker Platform e E2E foram atualizados para refletir a UX operacional real e as portas `8969`, `8970` e `8971`.
 
